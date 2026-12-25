@@ -24,26 +24,26 @@
                         'mono': ['Space Mono', 'monospace'],
                     },
                     colors: {
-                        'canvas': '#F4F7FC',        // Biru es super lembut (nuansa kertas akademik)
-                        'surface': '#FFFFFF',       // Putih bersih
-                        'charcoal': '#14213D',      // Biru dongker gelap khas akademik
-                        'muted': '#55657E',         // Abu kebiruan
-                        'uny-blue': '#0D47A1',      // Biru utama khas UNY
-                        'uny-royal': '#1976D2',     // Biru cerah UNY
-                        'uny-sky': '#E3F0FF',       // Tint biru muda
-                        'uny-gold': '#F5B700',      // Emas akademik / jaket almamater accent
-                        'uny-gold-soft': '#FFF7DC', // Kuning lembut
-                        'coral': '#E85D75',         // Coral ceria (pengganti dusty yang lebih hidup)
-                        'coral-soft': '#FFE9EE',    // Tint coral lembut
-                        'teal': '#0F9D8F',          // Teal / sage segar
-                        'teal-soft': '#E2F6F3',     // Tint teal lembut
-                        'violet': '#6C5CE7',        // Ungu aksen colorful
+                        'canvas': '#F4F7FC',
+                        'surface': '#FFFFFF',
+                        'charcoal': '#14213D',
+                        'muted': '#55657E',
+                        'uny-blue': '#0D47A1',
+                        'uny-royal': '#1976D2',
+                        'uny-sky': '#E3F0FF',
+                        'uny-gold': '#F5B700',
+                        'uny-gold-soft': '#FFF7DC',
+                        'coral': '#E85D75',
+                        'coral-soft': '#FFE9EE',
+                        'teal': '#0F9D8F',
+                        'teal-soft': '#E2F6F3',
+                        'violet': '#6C5CE7',
                         'violet-soft': '#EFEAFE',
-                        'line': '#D6E0F0',          // Border biru-abu lembut
+                        'line': '#D6E0F0',
                     },
                     animation: {
                         'glitch': 'glitch 0.35s cubic-bezier(.25, .46, .45, .94) both infinite',
-                        'shimmer': 'shimmer 2.2s linear infinite',
+                        'shimmer': 'shimmer 1.5s linear infinite',
                         'pop-in': 'popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                         'float': 'float 3.2s ease-in-out infinite',
                     },
@@ -94,7 +94,6 @@
             padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
         }
 
-        /* Kartu bernuansa lembar bimbingan modern + colorful */
         .rpg-card {
             background: rgba(255, 255, 255, 0.96);
             border: 1.5px solid #D6E0F0;
@@ -102,7 +101,6 @@
             backdrop-filter: blur(6px);
         }
 
-        /* Pita warna atas kartu ala cover skripsi UNY */
         .uny-ribbon {
             height: 6px;
             background: linear-gradient(90deg, #0D47A1 0%, #1976D2 30%, #F5B700 60%, #0F9D8F 82%, #E85D75 100%);
@@ -113,54 +111,189 @@
             box-shadow: 0 3px 0 0 rgba(20, 33, 61, 0.28);
             transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
         }
-        .rpg-btn:hover {
-            filter: brightness(1.04);
-        }
+        .rpg-btn:hover { filter: brightness(1.04); }
         .rpg-btn:active {
             transform: translateY(2px);
             box-shadow: 0 1px 0 0 rgba(20, 33, 61, 0.28);
         }
 
-        /* Overlimit Shiny Gold-Blue Bar */
-        .bar-overlimit {
-            background: linear-gradient(
-                -45deg,
-                #0D47A1 0%,
-                #1976D2 24%,
-                #F5B700 50%,
-                #0F9D8F 76%,
-                #0D47A1 100%
-            );
-            background-size: 220% 220%;
-            animation: shimmer 2.2s linear infinite;
+        /* Animasi & warna bar overlimit bertingkat sesuai seberapa tinggi nilainya */
+        @keyframes surgePulse {
+            0%, 100% { filter: brightness(1); transform: scaleY(1); }
+            50% { filter: brightness(1.18); transform: scaleY(1.12); }
+        }
+        @keyframes stripeSlide {
+            from { background-position: 0 0; }
+            to { background-position: 48px 0; }
         }
 
-        /* Stempel ACC Skripsi miring */
+        /* Tier 1 (nilai ~20): Potensi Pembalap */
+        .ov-tier-1 {
+            width: calc(100% + 14px);
+            margin-right: -14px;
+            border-radius: 999px 10px 10px 999px;
+            background: linear-gradient(90deg, #F59E0B, #F97316, #FACC15);
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+        }
+
+        /* Tier 2 (nilai ~25): Detailnya kebangetan */
+        .ov-tier-2 {
+            width: calc(100% + 22px);
+            margin-right: -22px;
+            border-radius: 999px 12px 18px 999px;
+            background: repeating-linear-gradient(-45deg, #0F9D8F 0px, #0F9D8F 10px, #0EA5E9 10px, #0EA5E9 20px, #38BDF8 20px, #38BDF8 30px);
+            background-size: 48px 48px;
+            animation: stripeSlide 1.1s linear infinite, surgePulse 1.8s ease-in-out infinite;
+            box-shadow: 0 0 12px rgba(14, 165, 233, 0.6);
+        }
+
+        /* Tier 3 (nilai ~50): Anti Badai */
+        .ov-tier-3 {
+            width: calc(100% + 30px);
+            margin-right: -30px;
+            border-radius: 999px 14px 20px 999px;
+            background: repeating-linear-gradient(-55deg, #0D47A1 0px, #0D47A1 12px, #F5B700 12px, #F5B700 24px, #1976D2 24px, #1976D2 36px);
+            background-size: 200% 200%;
+            animation: shimmer 1.2s linear infinite, surgePulse 1.2s ease-in-out infinite;
+            box-shadow: 0 0 14px rgba(13, 71, 161, 0.65);
+        }
+
+        /* Tier 4 (nilai ~87): Jumawa */
+        .ov-tier-4 {
+            width: calc(100% + 38px);
+            margin-right: -38px;
+            border-radius: 999px 6px 24px 999px;
+            background: linear-gradient(90deg, #6C5CE7, #EC4899, #F5B700, #6C5CE7);
+            background-size: 260% 100%;
+            animation: shimmer 0.9s linear infinite, surgePulse 0.95s ease-in-out infinite;
+            box-shadow: 0 0 16px rgba(236, 72, 153, 0.72);
+        }
+
+        /* Tier 5 (nilai 1000000): Pala batu */
+        .ov-tier-5 {
+            width: calc(100% + 48px);
+            margin-right: -48px;
+            border-radius: 999px 4px 28px 999px;
+            background: repeating-linear-gradient(-60deg, #DC2626 0px, #DC2626 10px, #111827 10px, #111827 18px, #FACC15 18px, #FACC15 28px);
+            background-size: 48px 48px;
+            animation: stripeSlide 0.45s linear infinite, glitch 0.25s infinite;
+            box-shadow: 0 0 18px rgba(220, 38, 38, 0.85);
+        }
+
         .acc-stamp {
             border: 2.5px dashed #0D47A1;
             color: #0D47A1;
             transform: rotate(-6deg);
-            background: rgba(255, 247, 220, 0.85);
+            background: rgba(255, 247, 220, 0.88);
         }
 
-        .screen-shake {
-            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        /* UNO Photocard 3D Flip */
+        .uno-scene { perspective: 1100px; }
+        .uno-stack { position: relative; width: 228px; height: 318px; margin: 0 auto; }
+        @media (min-width: 640px) {
+            .uno-stack { width: 244px; height: 338px; }
         }
+        .uno-ghost {
+            position: absolute; inset: 0; border-radius: 22px;
+            background: linear-gradient(135deg, #F5B700, #FDE047);
+            border: 5px solid #FFFFFF; box-shadow: 0 12px 24px rgba(20, 33, 61, 0.18);
+            transform: rotate(6deg) translate(9px, 7px); z-index: 0;
+        }
+        .uno-card {
+            position: relative; width: 100%; height: 100%;
+            transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer; z-index: 2;
+        }
+        .uno-card.is-flipped { transform: rotateY(180deg); }
+        .uno-face {
+            position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            border-radius: 22px; border: 5px solid #FFFFFF;
+            box-shadow: 0 16px 32px rgba(13, 71, 161, 0.24); overflow: hidden;
+        }
+        .uno-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(160deg, #0D47A1 0%, #14213D 100%);
+            color: #FFFFFF;
+        }
+
+        /* Game Map Styling */
+        .game-map-canvas {
+            position: relative;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.75), transparent 28%),
+                radial-gradient(circle at 85% 75%, rgba(245, 183, 0, 0.16), transparent 32%),
+                linear-gradient(160deg, #D9F2E6 0%, #E7F3FF 55%, #FFF4D6 100%);
+            border: 2px solid #9BB8DE;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .map-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+        .map-pin:hover { transform: translate(-50%, -54%) scale(1.06); }
+        .map-pin-bubble {
+            width: 42px; height: 42px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 3px solid #94A3B8;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px;
+            box-shadow: 0 5px 0 rgba(20, 33, 61, 0.18);
+        }
+        @media (min-width: 640px) {
+            .map-pin-bubble { width: 48px; height: 48px; font-size: 21px; }
+        }
+        .map-pin.cleared .map-pin-bubble { border-color: #0F9D8F; background: #E2F6F3; }
+        .map-pin.current .map-pin-bubble {
+            border-color: #F5B700;
+            background: #FFF7DC;
+            box-shadow: 0 0 0 5px rgba(245, 183, 0, 0.35), 0 5px 0 rgba(20, 33, 61, 0.22);
+        }
+        .map-pin-label {
+            margin-top: 4px;
+            background: rgba(20, 33, 61, 0.88);
+            color: #FFFFFF;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1.5px 6px;
+            border-radius: 999px;
+            white-space: nowrap;
+            max-width: 118px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .map-pin.current .map-pin-label { background: #0D47A1; color: #FDE047; }
+
+        #map-runner {
+            position: absolute;
+            z-index: 20;
+            transform: translate(-50%, -68%);
+            transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1), top 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            filter: drop-shadow(0 6px 8px rgba(20, 33, 61, 0.32));
+        }
+
+        .screen-shake { animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
         @keyframes shake {
-            10%, 90% { transform: translate3d(-2px, 1px, 0); }
-            20%, 80% { transform: 'translate3d(3px, -1px, 0)'; }
-            30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
-            40%, 60% { transform: translate3d(4px, -2px, 0); }
+            10%, 90% { transform: translate3d(-3px, 2px, 0); }
+            20%, 80% { transform: translate3d(4px, -2px, 0); }
+            30%, 50%, 70% { transform: translate3d(-5px, 3px, 0); }
+            40%, 60% { transform: translate3d(5px, -3px, 0); }
         }
 
         .confetti-piece {
-            position: fixed;
-            width: 9px;
-            height: 9px;
-            top: -12px;
-            z-index: 9999;
-            pointer-events: none;
-            border-radius: 2px;
+            position: fixed; width: 9px; height: 9px; top: -12px;
+            z-index: 9999; pointer-events: none; border-radius: 2px;
         }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -171,7 +304,6 @@
 </head>
 <body class="font-sans antialiased min-h-screen">
 
-    <!-- Top UNY Color Strip -->
     <div class="uny-ribbon sticky top-0 z-50"></div>
 
     <!-- Toast Notification Container -->
@@ -210,54 +342,88 @@
 
     <main class="max-w-4xl mx-auto px-3.5 sm:px-4 pt-5 sm:pt-9 space-y-5 sm:space-y-8">
 
-        <!-- 1. HERO PROFIL KARAKTER -->
+        <!-- 1. HERO PROFIL + PHOTOCARD UNO -->
         <section class="rpg-card rounded-2xl overflow-hidden relative">
             <div class="uny-ribbon"></div>
             <div class="p-4 sm:p-8 relative">
-                <!-- Stempel Pojok Kanan Atas (Desktop/Tablet) -->
                 <div class="hidden sm:flex acc-stamp absolute top-5 right-6 px-3 py-1.5 rounded-lg font-mono text-[10px] font-bold tracking-wider uppercase items-center gap-1.5 pointer-events-none select-none">
                     <i class="fa-solid fa-stamp"></i> SKRIPSI UNY • SIAP ACC
                 </div>
 
-                <div class="flex flex-col md:flex-row items-center md:items-start gap-5 sm:gap-8">
-                    <!-- Avatar Section -->
-                    <div class="flex flex-col items-center shrink-0 w-full sm:w-auto">
-                        <div class="relative group cursor-pointer" onclick="document.getElementById('avatar-upload').click()" title="Klik untuk ganti foto profil">
-                            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-4 border-uny-gold bg-uny-sky overflow-hidden flex items-center justify-center relative shadow-md">
-                                <img id="avatar-img"
-                                     src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTKM1hvVr-glKMF60uE93FqeDxKcNCOBIPJzMJGFM1g1zCq-RnDjUkKW6HMDVxNwzhkwBZZ97Wz8zwju8cWMmWca1wpG2HXj5yf1Ib0Ki1w-BPY7DClBTSYWKykZfm0OjO87Yi82NxwSzVY552v0umFYNG0EZKYQuZtyei5XGBZsLpgjDvCyXOYvTlNAU/s1600/image.png"
-                                     alt="Foto Profil Karakter"
-                                     class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
-                                <div class="absolute inset-0 bg-uny-blue/75 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-center p-2">
-                                    <i class="fa-solid fa-camera text-lg sm:text-xl mb-1 text-uny-gold"></i>
-                                    <span class="text-[10px] font-semibold">Ganti Foto</span>
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                    <!-- Kolom Kiri: UNO Photocard 3D -->
+                    <div class="flex flex-col items-center shrink-0">
+                        <div class="uno-scene">
+                            <div class="uno-stack">
+                                <div class="uno-ghost" aria-hidden="true"></div>
+                                <div id="uno-photocard" class="uno-card" onclick="flipUnoCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipUnoCard();}" role="button" tabindex="0" aria-label="Flip photocard UNO">
+                                    <!-- DEPAN: Foto profil tetap via <img> -->
+                                    <div class="uno-face bg-gradient-to-br from-[#55833d] via-[#8cc342] to-[#55833d] p-3 flex flex-col justify-between">
+                                        <div class="flex items-center justify-between text-white font-mono font-extrabold text-base leading-none drop-shadow">
+                                            <span id="uno-age-top">+22</span>
+                                            <span class="text-[9px] bg-uny-gold text-charcoal px-2 py-0.5 rounded-full">ULANG TAHUN EDITION</span>
+                                        </div>
+                                        <div class="relative mx-auto w-[178px] h-[214px] sm:w-[190px] sm:h-[228px] rounded-[48%] bg-white p-1.5 shadow-inner overflow-hidden">
+                                            <img id="uno-front-img"
+                                                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTKM1hvVr-glKMF60uE93FqeDxKcNCOBIPJzMJGFM1g1zCq-RnDjUkKW6HMDVxNwzhkwBZZ97Wz8zwju8cWMmWca1wpG2HXj5yf1Ib0Ki1w-BPY7DClBTSYWKykZfm0OjO87Yi82NxwSzVY552v0umFYNG0EZKYQuZtyei5XGBZsLpgjDvCyXOYvTlNAU/s1600/image.png"
+                                                 alt="Foto Profil Depan Photocard UNO"
+                                                 class="w-full h-full object-cover rounded-[46%]">
+                                        </div>
+                                        <div class="flex items-center justify-between text-white font-mono font-extrabold text-base leading-none drop-shadow">
+                                            <span class="text-[9px] bg-white/20 backdrop-blur px-2 py-0.5 rounded-full">TAP TO FLIP</span>
+                                            <span id="uno-age-bottom" class="rotate-180">+22</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- BELAKANG: Karakter berhijab lucu + tulisan -->
+                                    <div class="uno-face uno-back p-4 flex flex-col justify-between text-center">
+                                        <div class="flex items-center justify-between gap-1 font-mono text-[9px]">
+                                            <span class="border border-uny-gold/50 rounded-full px-2 py-0.5 text-uny-gold">
+                                                <span id="uno-age-label">USIA +22</span>
+                                            </span>
+                                            <span id="uno-back-badge" class="bg-white/15 px-2 py-0.5 rounded-full text-uny-sky"></span>
+                                        </div>
+
+                                        <div class="w-[122px] h-[138px] mx-auto rounded-2xl bg-white/95 border-2 border-uny-gold p-1 shadow-md overflow-hidden flex items-center justify-center">
+                                            <div id="uno-back-svg" class="w-full h-full flex items-center justify-center"></div>
+                                        </div>
+
+                                        <div class="space-y-1">
+                                            <p id="uno-back-title" class="text-sm font-extrabold text-uny-gold leading-tight"></p>
+                                            <p id="uno-back-quote" class="text-[11px] leading-snug text-white/95"></p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="absolute -bottom-2 -right-2 bg-uny-blue text-white font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-lg border-2 border-uny-gold shadow-sm flex items-center gap-1 animate-float">
-                                <i class="fa-solid fa-graduation-cap text-uny-gold"></i> LV. UP!
-                            </div>
                         </div>
-                        <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
-                        <span class="mt-3.5 bg-uny-sky border border-uny-royal/30 text-uny-blue font-mono text-[10px] font-bold px-2.5 py-1 rounded-full text-center max-w-[260px]">
-                            🎓 Calon S. yang paud-paud itu • Pending Acc Dospem
-                        </span>
-                        <button type="button" onclick="cycleFunnyAvatar()" class="mt-2 text-xs font-semibold text-uny-royal hover:text-uny-blue underline underline-offset-4 flex items-center gap-1.5 transition py-1">
-                            <i class="fa-solid fa-shuffle text-[11px]"></i> Ganti Placeholder Lucu
-                        </button>
+
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 mt-4 max-w-[260px]">
+                            <button type="button" onclick="flipUnoCard()" class="rpg-btn bg-uny-blue text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">
+                                🔄 Flip
+                            </button>
+                            <button type="button" onclick="nextUnoCard()" class="rpg-btn bg-uny-gold text-charcoal text-[11px] font-bold px-3 py-1.5 rounded-lg">
+                                🎲 Ganti Kartu
+                            </button>
+                            
+                        </div>
+                        <div class="flex items-center gap-2 mt-2 text-[11px]">
+                            <span class="font-mono text-muted">Usia:</span>
+                            <input id="uno-age-input" type="text" value="+22" maxlength="6" oninput="updateUnoAge(this.value)"
+                                   class="w-16 px-2 py-0.5 rounded-md border border-line bg-canvas font-mono font-bold text-uny-blue text-center">
+                        </div>
                     </div>
 
-                    <!-- Character Info -->
+                    <!-- Kolom Kanan: Info Karakter -->
                     <div class="flex-1 text-center md:text-left w-full min-w-0">
                         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
                             <span class="inline-flex items-center gap-1.5 bg-uny-gold-soft border border-uny-gold text-charcoal text-[10px] sm:text-[11px] font-mono font-bold px-3 py-1 rounded-full uppercase tracking-wide">
                                 🎂 Level Up &amp; Skripsi Survival
                             </span>
-                            <span class="inline-flex items-center gap-1.5 bg-violet-soft border border-violet/30 text-violet text-[10px] font-mono font-bold px-2.5 py-1 rounded-full uppercase">
+                            <span class="inline-flex items-center gap-1.5 bg-violet-soft border border-violet/30 text-violet text-[10px] sm:text-[11px] font-mono font-bold px-2.5 py-1 rounded-full uppercase">
                                 <i class="fa-solid fa-building-columns"></i> Kampus UNY
                             </span>
                         </div>
 
-                        <!-- Inline Editable Name -->
                         <div class="flex items-center justify-center md:justify-start gap-2 group">
                             <h1 id="char-name" contenteditable="true" spellcheck="false" onblur="saveCharName()" class="text-2xl sm:text-4xl font-extrabold text-uny-blue tracking-tight outline-none focus:bg-uny-sky/60 focus:px-2 focus:rounded-lg transition border border-transparent focus:border-uny-royal/30 break-words" title="Klik untuk edit nama">
                                 Almaidah
@@ -270,7 +436,11 @@
                             <span>Pejuang Skripsi • Koor Acara, PM Abadi, Program MoonArt &amp; Pembalap Supra</span>
                         </p>
 
-                        <!-- HP & MP Bars -->
+                        <div class="mt-3 bg-uny-sky/60 border border-uny-royal/25 rounded-xl px-3.5 py-2.5 text-xs text-charcoal text-left">
+                            <span class="font-mono text-[10px] font-bold text-uny-blue uppercase block mb-0.5">✨ Isi Belakang Kartu (Tap kartu untuk flip)</span>
+                            <span id="uno-active-hint" class="font-semibold">Kartu +2 Revisi Bab 2</span>
+                        </div>
+
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mt-4 text-left">
                             <div class="bg-coral-soft/75 p-3 rounded-xl border border-coral/30">
                                 <div class="flex justify-between font-mono text-[10px] sm:text-[11px] font-bold mb-1.5 text-charcoal gap-2">
@@ -292,7 +462,6 @@
                             </div>
                         </div>
 
-                        <!-- Mood Quick Status Toggle -->
                         <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center md:justify-start gap-2 mt-4">
                             <button type="button" onclick="cycleQuickMood()" id="quick-mood-btn" class="bg-teal-soft hover:bg-teal/15 border border-teal/35 text-charcoal text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center justify-center sm:justify-start gap-1.5 text-left">
                                 <i class="fa-solid fa-rotate text-teal text-[10px] shrink-0"></i>
@@ -307,7 +476,7 @@
             </div>
         </section>
 
-        <!-- 2. LORE / QUOTE RIMA AKHIR -A (Gaya Lembar Bab 1) -->
+        <!-- 2. LORE / QUOTE RIMA AKHIR -A -->
         <section class="rpg-card rounded-2xl p-4 sm:p-8">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
                 <div class="flex items-center gap-2.5">
@@ -326,7 +495,7 @@
 
             <div class="bg-gradient-to-br from-uny-sky/70 via-white to-uny-gold-soft/70 border-2 border-uny-royal/25 border-dashed rounded-xl p-4 sm:p-6">
                 <p class="text-sm sm:text-lg md:text-xl font-semibold text-charcoal leading-relaxed">
-                    "Jika orang bilang cinderella datang dengan <b>kereta kencana</b>, maka ia datang dengan <span class="text-coral font-bold">motor supranya</span>, sambil ngeboncengi <span class="text-violet font-bold">hira dan mbaknya</span>, oiya sama <span class="text-teal font-bold">kirana juga</span>, dia juga selalu bersemayam di <span class="text-uny-blue underline decoration-uny-gold decoration-4 underline-offset-4">Toko bangunan UD Djaya Koh fufufafa</span>"
+                    "Jika orang bilang Cinderella datang dengan <b>Kereta Kencana</b>, maka ia datang dengan <span class="text-coral font-bold">Motor Supranya</span>, sambil ngeboncengi <span class="text-violet font-bold">Hira dan Mbaknya</span>, oiya sama <span class="text-teal font-bold">Kirana juga</span>, dia juga selalu bersemayam di <span class="text-uny-blue underline decoration-uny-gold decoration-4 underline-offset-4">Toko bangunan UD Djaya</span>"
                 </p>
                 <p class="mt-3 text-xs sm:text-sm font-medium text-charcoal/85 italic bg-white/90 border border-uny-royal/20 rounded-lg px-3.5 py-2.5 shadow-sm">
                     📝 <strong class="text-uny-blue not-italic">Catatan Bimbingan UNY:</strong> Meski sedang pulang ke Lamongan, revisi dan kerjaan tetap berjalan.
@@ -340,7 +509,101 @@
             </div>
         </section>
 
-        <!-- 3. INVENTORY & FAVORIT -->
+        <!-- 3. PETA GAME MELENGKUNG + KUIS -->
+        <section class="rpg-card rounded-2xl overflow-hidden">
+            <div class="uny-ribbon"></div>
+            <div class="p-4 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-uny-gold-soft border border-uny-gold flex items-center justify-center text-charcoal shrink-0">
+                            <i class="fa-solid fa-route text-sm"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold text-uny-blue">Peta Perjalanan: Rumah → UD Djaya</h2>
+                            <p class="text-xs text-muted">Jawab pertanyaan di tiap pos buat jalan. <b>Salah jawab = reset ke Rumah!</b></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <span id="map-progress-badge" class="font-mono text-[10px] font-bold bg-uny-sky border border-uny-royal/30 text-uny-blue px-2.5 py-1 rounded-full">
+                            POS 1 / 7
+                        </span>
+                        <button type="button" onclick="resetMapJourney('🔄 Perjalanan di-reset manual ke Rumah.')" class="font-mono text-[10px] font-bold bg-coral-soft border border-coral/40 text-coral px-2.5 py-1 rounded-full hover:bg-coral hover:text-white transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-map-canvas h-[300px] sm:h-[330px] w-full select-none">
+                    <span class="absolute top-3 left-5 text-lg opacity-70">☁️</span>
+                    <span class="absolute top-6 right-10 text-lg opacity-70">🌳</span>
+                    <span class="absolute bottom-4 left-12 text-lg opacity-70">🌲</span>
+                    <span class="absolute bottom-5 right-6 text-lg opacity-70">⭐</span>
+
+                    <svg viewBox="0 0 1000 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+                        <path d="M 85 335 C 180 120, 260 120, 325 225 C 390 330, 445 340, 500 185 C 555 55, 625 75, 680 235 C 735 365, 795 340, 835 160 C 865 85, 910 95, 930 130"
+                              fill="none" stroke="rgba(20,33,61,0.14)" stroke-width="26" stroke-linecap="round"/>
+                        <path d="M 85 335 C 180 120, 260 120, 325 225 C 390 330, 445 340, 500 185 C 555 55, 625 75, 680 235 C 735 365, 795 340, 835 160 C 865 85, 910 95, 930 130"
+                              fill="none" stroke="#334155" stroke-width="20" stroke-linecap="round"/>
+                        <path d="M 85 335 C 180 120, 260 120, 325 225 C 390 330, 445 340, 500 185 C 555 55, 625 75, 680 235 C 735 365, 795 340, 835 160 C 865 85, 910 95, 930 130"
+                              fill="none" stroke="#FDE047" stroke-width="3.5" stroke-dasharray="14 14" stroke-linecap="round"/>
+                    </svg>
+
+                    <div id="map-runner" style="left: 8.5%; top: 80%;">
+                        <div class="bg-uny-blue text-white border-2 border-uny-gold rounded-full px-2 py-0.5 text-sm sm:text-base font-bold flex items-center gap-0.5 shadow-md">
+                            <span>🧕🏻</span><span>🏍️</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="inspectMapNode(0)" id="pin-0" class="map-pin current" style="left: 8.5%; top: 80%;">
+                        <div class="map-pin-bubble">🏠</div>
+                        <span class="map-pin-label">1. Rumah</span>
+                    </button>
+                    <button type="button" onclick="inspectMapNode(1)" id="pin-1" class="map-pin" style="left: 32.5%; top: 54%;">
+                        <div class="map-pin-bubble">🗣️</div>
+                        <span class="map-pin-label">2. Rumah Miza</span>
+                    </button>
+                    <button type="button" onclick="inspectMapNode(2)" id="pin-2" class="map-pin" style="left: 50%; top: 44%;">
+                        <div class="map-pin-bubble">⛽</div>
+                        <span class="map-pin-label">3. Pom Bensin</span>
+                    </button>
+                    <!-- Ibu dan anak kecil untuk Hira & Mbaknya -->
+                    <button type="button" onclick="inspectMapNode(3)" id="pin-3" class="map-pin" style="left: 68%; top: 56%;">
+                        <div class="map-pin-bubble" title="Hira & Mbaknya">
+                            <span class="flex items-end leading-none">
+                                <span class="text-lg">👩</span><span class="text-xs -ml-1">👧</span>
+                            </span>
+                        </div>
+                        <span class="map-pin-label">4. Hira &amp; Mbak</span>
+                    </button>
+                    <button type="button" onclick="inspectMapNode(4)" id="pin-4" class="map-pin" style="left: 81%; top: 76%;">
+                        <div class="map-pin-bubble">🎀</div>
+                        <span class="map-pin-label">5. Kirana</span>
+                    </button>
+                    <button type="button" onclick="inspectMapNode(5)" id="pin-5" class="map-pin" style="left: 86%; top: 38%;">
+                        <div class="map-pin-bubble">🎓</div>
+                        <span class="map-pin-label">6. UNY</span>
+                    </button>
+                    <button type="button" onclick="inspectMapNode(6)" id="pin-6" class="map-pin" style="left: 93%; top: 31%;">
+                        <div class="map-pin-bubble">☕</div>
+                        <span class="map-pin-label">7. UD Djaya</span>
+                    </button>
+                </div>
+
+                <!-- Kotak Pertanyaan Checkpoint & Reward UD Djaya -->
+                <div id="map-quiz-box" class="mt-4 bg-uny-sky/55 border-2 border-uny-royal/25 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span id="quiz-stop-badge" class="font-mono text-[10px] font-bold uppercase bg-uny-blue text-white px-2.5 py-0.5 rounded-full">
+                            POS 1: RUMAH
+                        </span>
+                        <span id="quiz-feedback" class="font-mono text-xs font-bold text-teal"></span>
+                    </div>
+                    <h3 id="quiz-question" class="text-sm sm:text-base font-extrabold text-charcoal mb-3"></h3>
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INVENTORY & FAVORIT -->
         <section class="rpg-card rounded-2xl p-4 sm:p-8">
             <div class="flex items-center gap-2.5 mb-4 sm:mb-5">
                 <div class="w-9 h-9 rounded-xl bg-teal-soft border border-teal/30 flex items-center justify-center text-teal shrink-0">
@@ -396,7 +659,7 @@
             </div>
         </section>
 
-        <!-- 4. BASE STATS -->
+        <!-- 5. BASE STATS -->
         <section class="rpg-card rounded-2xl p-4 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-5">
                 <div class="flex items-center gap-2.5">
@@ -405,18 +668,18 @@
                     </div>
                     <div>
                         <h2 class="text-base sm:text-lg font-extrabold text-uny-blue">Base Stats Karakter</h2>
-                        <p class="text-xs text-muted">Skala normal 1 – 10 (Ada stat yang jebol &amp; minus)</p>
+                        <p class="text-xs text-muted">Skala normal 1 – 10 (Beberapa stat jebol melampaui batas!)</p>
                     </div>
                 </div>
                 <span class="font-mono text-[10px] sm:text-[11px] font-bold bg-coral text-white px-2.5 py-1 rounded-md self-start sm:self-auto shadow-sm">
-                    3 ANOMALI TERDETEKSI
+                    OVERLIMIT ALERT
                 </span>
             </div>
 
             <div id="stats-container" class="space-y-3 sm:space-y-3.5"></div>
         </section>
 
-        <!-- 5. RADAR DARAH TINGGI & SOUNDBOARD -->
+        <!-- 6. RADAR DARAH TINGGI & SOUNDBOARD -->
         <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div class="rpg-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
                 <div>
@@ -473,7 +736,7 @@
             </div>
         </section>
 
-        <!-- 6. PILIH HADIAH ULANG TAHUN -->
+        <!-- 7. PILIH HADIAH ULANG TAHUN -->
         <section class="rpg-card rounded-2xl overflow-hidden relative">
             <div class="uny-ribbon"></div>
             <div class="p-4 sm:p-8">
@@ -502,7 +765,7 @@
                             ontouchstart="dodgeButton(event)"
                             onclick="dodgeButton(event)"
                             class="rpg-btn bg-coral text-white font-bold px-5 sm:px-6 py-3.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 z-20 cursor-pointer select-none transition-all duration-150 ease-out w-full sm:w-auto max-w-[260px]">
-                        <span>🍜</span> Ditraktir Rigung &amp; Mas Qori
+                        <span>🍜</span> Ditraktir Mie Ayam
                     </button>
                 </div>
 
@@ -539,14 +802,14 @@
     </main>
 
     <footer class="text-center text-xs text-muted font-medium mt-8 sm:mt-10 px-4">
-        <p>Selamat Ulang Tahun &amp; Semangat Skripsian • Dibuat dengan tawa dan sedikit keterpaksaan karna ditagih hutangnya.</p>
+        <p>Selamat Ulang Tahun Alma • Dibuat dengan tawa dan sedikit keterpaksaan karna ditagih hutangnya.</p>
     </footer>
 
     <!-- Tap Banner untuk Auto-Unmute Serta Mulia -->
     <button id="bgm-tap-banner" type="button" onclick="forcePlaySertaMulia()"
             class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-uny-blue text-white border-2 border-uny-gold px-4 py-2.5 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 cursor-pointer max-w-[92vw]">
         <i class="fa-solid fa-play text-uny-gold shrink-0"></i>
-        <span class="truncate">Tap di mana saja untuk putar Serta Mulia (0:08)</span>
+        <span class="truncate">Tap di mana saja untuk Sound Selamat Ulang Tahunnya!</span>
     </button>
 
     <!-- Hidden YouTube BGM Holder -->
@@ -555,6 +818,9 @@
     </div>
 
     <script>
+        // ==========================================
+        // 1. AUDIO ENGINE (Tone.js)
+        // ==========================================
         let soundEnabled = true;
         let synth = null;
 
@@ -564,9 +830,7 @@
                 if (Tone.context.state !== 'running') Tone.start();
                 if (!synth) synth = new Tone.PolySynth(Tone.Synth).toDestination();
                 return true;
-            } catch (e) {
-                return false;
-            }
+            } catch (e) { return false; }
         }
 
         function toggleSound() {
@@ -595,19 +859,339 @@
             showToast('✨ Aura Cinderella Naik Supra telah aktif!');
         }
 
+        // ==========================================
+        // 2. PHOTOCARD UNO
+        // ==========================================
+        function hijabSvg(opts) {
+            return `
+            <svg viewBox="0 0 180 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="180" height="210" fill="${opts.bg}" rx="28"/>
+                ${opts.topProp || ''}
+                <path d="M40 210 C42 156, 138 156, 140 210 Z" fill="${opts.shirt}"/>
+                <path d="M38 106 C38 42, 142 42, 142 106 L148 164 C132 178, 48 178, 32 164 Z" fill="${opts.hijab}"/>
+                <ellipse cx="90" cy="108" rx="34" ry="38" fill="#FFE0C7"/>
+                <path d="M56 96 C64 74, 116 74, 124 96 C112 86, 68 86, 56 96 Z" fill="${opts.hijabDark}"/>
+                <ellipse cx="69" cy="118" rx="6" ry="3.5" fill="#FF9AA2" opacity="0.7"/>
+                <ellipse cx="111" cy="118" rx="6" ry="3.5" fill="#FF9AA2" opacity="0.7"/>
+                ${opts.eyes}
+                ${opts.mouth}
+                ${opts.frontProp || ''}
+            </svg>`;
+        }
+
+        const unoCards = [
+            {
+                badge: "REVISI +2",
+                title: "Kartu +2 Revisi Bab 2",
+                quote: "Dospem otomatis nambah 2 catatan revisi, kopi UD Djaya juga pake harga siang.",
+                hint: "Kartu +2 Revisi Bab 2",
+                svg: hijabSvg({
+                    bg: "#FFF1F3", hijab: "#9F2042", hijabDark: "#6E142D", shirt: "#FDE2E4",
+                    eyes: `<circle cx="75" cy="106" r="10" fill="none" stroke="#14213D" stroke-width="2.5"/><circle cx="105" cy="106" r="10" fill="none" stroke="#14213D" stroke-width="2.5"/><line x1="85" y1="106" x2="95" y2="106" stroke="#14213D" stroke-width="2.5"/><circle cx="75" cy="107" r="3.5" fill="#14213D"/><circle cx="105" cy="107" r="3.5" fill="#14213D"/>`,
+                    mouth: `<path d="M81 128 Q90 122 99 128" fill="none" stroke="#9F2042" stroke-width="2.8" stroke-linecap="round"/>`,
+                    topProp: `<text x="128" y="54" font-size="22">💢</text>`,
+                    frontProp: `<rect x="48" y="168" width="44" height="32" rx="4" fill="#FFFFFF" stroke="#14213D" stroke-width="2" transform="rotate(-10 70 184)"/><line x1="55" y1="176" x2="82" y2="173" stroke="#E85D75" stroke-width="2"/>`
+                })
+            },
+            {
+                badge: "Revisian Diterima",
+                title: "Reverse Ditunda Dosen Untuk Bimbingan",
+                quote: "Yang tadinya lama nungguin balesan bimbingan dosen, tiba-tiba langsung disuruh ketemu di Kampus!",
+                hint: "Reverse Ditunda Dosen Untuk Bimbingan",
+                svg: hijabSvg({
+                    bg: "#E3F0FF", hijab: "#0D47A1", hijabDark: "#082C6C", shirt: "#FFFFFF",
+                    eyes: `<path d="M68 106 Q75 98 82 106" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M98 106 Q105 98 112 106" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round"/>`,
+                    mouth: `<path d="M78 124 Q90 138 102 124 Z" fill="#E85D75"/>`,
+                    topProp: `<polygon points="90,22 138,40 90,58 42,40" fill="#14213D"/><rect x="64" y="46" width="52" height="12" rx="3" fill="#14213D"/><line x1="132" y1="42" x2="132" y2="70" stroke="#F5B700" stroke-width="3"/><circle cx="132" cy="72" r="4.5" fill="#F5B700"/>`,
+                    frontProp: `<text x="118" y="182" font-size="26">🎓</text>`
+                })
+            },
+            {
+                badge: "SUPRA",
+                title: "Skip Ngantuk Supra",
+                quote: "Kebal kantuk di jalan asal boncengan Hira, Mbaknya, sama Kirana tetap aman.",
+                hint: "Skip Ngantuk Supra",
+                svg: hijabSvg({
+                    bg: "#E2F6F3", hijab: "#0F9D8F", hijabDark: "#0A6C62", shirt: "#14213D",
+                    eyes: `<rect x="62" y="97" width="24" height="14" rx="5" fill="#14213D"/><rect x="94" y="97" width="24" height="14" rx="5" fill="#14213D"/><line x1="86" y1="103" x2="94" y2="103" stroke="#14213D" stroke-width="3"/>`,
+                    mouth: `<path d="M80 126 Q92 133 101 124" fill="none" stroke="#14213D" stroke-width="2.8" stroke-linecap="round"/>`,
+                    topProp: `<text x="26" y="64" font-size="22">💨</text>`,
+                    frontProp: `<text x="108" y="186" font-size="30">🏍️</text>`
+                })
+            },
+            {
+                badge: "WILD CARD",
+                title: "Wild Card Mie Ayam",
+                quote: "Berlaku cuma kalau utang lama sudah diikhlaskan (status: lunas di catatan)",
+                hint: "Wild Card Mie Ayam",
+                svg: hijabSvg({
+                    bg: "#FFF7DC", hijab: "#D97706", hijabDark: "#92400E", shirt: "#FFFFFF",
+                    eyes: `<circle cx="75" cy="106" r="6" fill="#14213D"/><circle cx="77" cy="104" r="2.2" fill="#FFFFFF"/><circle cx="105" cy="106" r="6" fill="#14213D"/><circle cx="107" cy="104" r="2.2" fill="#FFFFFF"/>`,
+                    mouth: `<path d="M80 124 Q90 135 100 124" fill="none" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>`,
+                    topProp: `<text x="122" y="58" font-size="22">✨</text>`,
+                    frontProp: `<text x="72" y="192" font-size="32">🍜</text>`
+                })
+            }
+        ];
+
+        let unoIdx = 0;
+
+        function renderUnoCard() {
+            const c = unoCards[unoIdx];
+            document.getElementById('uno-back-badge').textContent = c.badge;
+            document.getElementById('uno-back-title').textContent = c.title;
+            document.getElementById('uno-back-quote').textContent = c.quote;
+            document.getElementById('uno-back-svg').innerHTML = c.svg;
+            document.getElementById('uno-active-hint').textContent = c.hint;
+        }
+
+        function flipUnoCard() {
+            const card = document.getElementById('uno-photocard');
+            if (!card) return;
+            card.classList.toggle('is-flipped');
+            playBeep("E5", "16n");
+        }
+
+        function nextUnoCard() {
+            unoIdx = (unoIdx + 1) % unoCards.length;
+            renderUnoCard();
+            const card = document.getElementById('uno-photocard');
+            if (card && !card.classList.contains('is-flipped')) card.classList.add('is-flipped');
+            playBeep("G5", "16n");
+            showToast(`🃏 Belakang kartu: ${unoCards[unoIdx].title}`);
+        }
+
+        function updateUnoAge(val) {
+            const clean = (val || '+22').trim();
+            document.getElementById('uno-age-top').textContent = clean;
+            document.getElementById('uno-age-bottom').textContent = clean;
+            document.getElementById('uno-age-label').textContent = `USIA ${clean}`;
+        }
+
+        function handleUnoPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('uno-front-img').src = e.target.result;
+                playBeep("G5", "8n");
+                showToast('📷 Foto depan photocard diganti!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // 3. PETA GAME + KUIS + REWARD UD DJAYA
+        // ==========================================
+        const mapStops = [
+            {
+                name: "Rumah",
+                coords: { left: "8.5%", top: "80%" },
+                question: "Pos 1 — Sebelum gas Supra dari Rumah ke Rumah Miza, apa yang wajib dicek?",
+                options: [
+                    { text: "Pidato terbaru Presiden", correct: true },
+                    { text: "Isi chat grup Lareplay", correct: false },
+                    { text: "Laptop dan aki motor", correct: false }
+                ]
+            },
+            {
+                name: "Rumah Miza (buat gosip)",
+                coords: { left: "32.5%", top: "54%" },
+                question: "Pos 2 — Sudah sampai Rumah Miza! Apa yang dilakukan disana?",
+                options: [
+                    
+                    { text: "Kegiatan MBL", correct: false },
+                    { text: "Ngajak WFC", correct: false },
+                    { text: "Ghibah lahh, apalagi yg dilakukan ketika ciwi2 ngumpul", correct: true }
+                ]
+            },
+            {
+                name: "Pom Bensin",
+                coords: { left: "50%", top: "44%" },
+                question: "Pos 3 — Di Pom Bensin, apa yg dilakuin sambil ngantri?",
+                options: [
+                   
+                    { text: "Mikirin negara", correct: false },
+                    { text: "Scroll sosmed", correct: false },
+                     { text: "Dengerin lagu NDX aka x Ndarboy dengan outfit Yali-Yali", correct: true }
+                ]
+            },
+            {
+                name: "Jemput Hira & Mbaknya",
+                coords: { left: "68%", top: "56%" },
+                question: "Pos 4 — Saat jemput Hira & Mbaknya di tengah hujan rintik, tindakan apa yang diambil?",
+                options: [
+                    { text: "Terobos lahh, orang badai dan taufan aja di terjang og!", correct: true },
+                    { text: "Mode ngambek & putar balik", correct: false },
+                    { text: "sign(reting) kanan tapi belok kiri", correct: false }
+                ]
+            },
+            {
+                name: "Jemput Kirana",
+                coords: { left: "81%", top: "76%" },
+                question: "Pos 5 — Kirana sudah naik! Status Motor Supra sekarang jadi apa?",
+                options: [
+                    
+                    { text: "Sepeda roda satu", correct: false },
+                    { text: "Kereta kencana edisi squad", correct: true },
+                    { text: "Kapal selam Lamonngan", correct: false }
+                ]
+            },
+            {
+                name: "UNY",
+                coords: { left: "86%", top: "38%" },
+                question: "Pos 6 — Lewat depan UNY, apa mantra wajib biar nggak kena revisi mendadak?",
+                options: [
+                    { text: "Lareplay Josjisssss😎", correct: true },
+                    { text: "Ada harga ada kadabra", correct: false },
+                    { text: "Ini serius PEMILWA UNY kek gini banget?", correct: false }
+                ]
+            },
+            {
+                name: "UD Djaya",
+                coords: { left: "93%", top: "31%" },
+                question: "Finish — Sampai di Kopi UD Djaya! Apa reward utamanya?",
+                options: [
+                    
+                    { text: "Mampir mie ayam pas pulanng", correct: false },
+                    { text: "Diganggu rombongan Lareplay", correct: false },
+                    { text: "Kopi murah harga pagi + suasana syahdu", correct: true }
+                ]
+            }
+        ];
+
+        let mapPos = 0;
+        let mapCompleted = false;
+
+        function syncMapRunner() {
+            const stop = mapStops[mapPos];
+            const runner = document.getElementById('map-runner');
+            runner.style.left = stop.coords.left;
+            runner.style.top = stop.coords.top;
+
+            for (let i = 0; i < mapStops.length; i++) {
+                const pin = document.getElementById(`pin-${i}`);
+                pin.classList.remove('current', 'cleared');
+                if (mapCompleted || i < mapPos) pin.classList.add('cleared');
+                if (i === mapPos) pin.classList.add('current');
+            }
+
+            document.getElementById('map-progress-badge').textContent = mapCompleted
+                ? "SELESAI • UD DJAYA!"
+                : `POS ${mapPos + 1} / ${mapStops.length}`;
+        }
+
+        function renderMapQuiz() {
+            const stop = mapStops[mapPos];
+            const badge = document.getElementById('quiz-stop-badge');
+            const qEl = document.getElementById('quiz-question');
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+
+            if (mapCompleted) {
+                badge.textContent = "🏆 REWARD TERBUKA: UD DJAYA";
+                qEl.innerHTML = `🎉 Yeay, berhasil sampai di <span class="text-uny-blue">Kopi UD Djaya</span> dengan selamat!`;
+
+                const rewardCard = document.createElement('div');
+                rewardCard.className = "sm:col-span-3 bg-gradient-to-br from-uny-gold-soft via-white to-teal-soft border-2 border-uny-gold rounded-2xl p-4 sm:p-5 text-left space-y-2 animate-pop-in";
+                rewardCard.innerHTML = `
+                    <p class="font-mono text-[11px] font-bold text-uny-blue uppercase">🎁 Hadiah Khusus Penakluk Rute Supra</p>
+                    <p class="text-xs sm:text-sm font-semibold text-charcoal leading-relaxed">
+                        Kopi sudah di meja, Laptop udah kebuka, Mbaknya lagi jagain hira... <b>SKRIPSIAN tetep jalan ya walau lagi tambah usia nyehehe</b>
+                    </p>
+                    <ul class="text-xs text-charcoal/90 space-y-1 list-disc pl-4">
+                        <li>Buka Spotify dan pasang headset </li>
+                        <li>Putar lagu NDX AKA &amp; NDARBOY ITU</li>
+                        <li>Buka Microsoft Word Gajelas Itu (Hijab Yali-Yali Tapi Lagune Yo Wong Jowo Asli)</li>
+                    </ul>
+                    <div class="pt-2">
+                        <button type="button" onclick="resetMapJourney('🚴 Mulai rute ulang dari Rumah!')" class="rpg-btn bg-teal text-white font-bold text-xs px-4 py-2.5 rounded-xl">
+                            ↺ Main Lagi dari Rumah
+                        </button>
+                    </div>
+                `;
+                optionsEl.appendChild(rewardCard);
+                return;
+            }
+
+            badge.textContent = `POS ${mapPos + 1}: ${stop.name.toUpperCase()}`;
+            qEl.textContent = stop.question;
+
+            stop.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rpg-btn bg-white hover:bg-uny-sky border border-uny-royal/30 text-charcoal font-bold text-xs px-3.5 py-3 rounded-xl text-center transition';
+                btn.textContent = opt.text;
+                btn.onclick = () => answerMapQuiz(opt.correct);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function answerMapQuiz(isCorrect) {
+            const fb = document.getElementById('quiz-feedback');
+            if (!isCorrect) {
+                fb.className = 'font-mono text-xs font-bold text-coral';
+                fb.textContent = '❌ Salah! Reset ke Rumah!';
+                resetMapJourney('❌ Jawaban salah! Karakter di-reset ke Rumah.');
+                return;
+            }
+
+            playBeep("G5", "16n");
+            if (mapPos < mapStops.length - 1) {
+                mapPos++;
+                fb.className = 'font-mono text-xs font-bold text-teal';
+                fb.textContent = `✅ Benar! Meluncur ke ${mapStops[mapPos].name}`;
+                syncMapRunner();
+                renderMapQuiz();
+                showToast(`🏍️ Sampai di ${mapStops[mapPos].name}!`);
+            } else {
+                mapCompleted = true;
+                fb.className = 'font-mono text-xs font-bold text-teal';
+                fb.textContent = '🏆 Misi Selesai!';
+                syncMapRunner();
+                renderMapQuiz();
+                spawnConfetti(55);
+                showToast('☕ Reward UD Djaya terbuka! Jangan lupa skripsian!');
+            }
+        }
+
+        function resetMapJourney(msg) {
+            mapPos = 0;
+            mapCompleted = false;
+            triggerShake();
+            if (ensureAudio()) {
+                try { synth.triggerAttackRelease(["E3", "C3"], "8n"); } catch (e) {}
+            }
+            syncMapRunner();
+            renderMapQuiz();
+            showToast(msg);
+        }
+
+        function inspectMapNode(i) {
+            showToast(`📍 Pos ${i + 1}: ${mapStops[i].name}`);
+        }
+
+        // ==========================================
+        // 4. BASE STATS (FORMAT ANGKA TANPA %, OVERLIMIT BERBEDA-BEDA TIAP NILAI)
+        // ==========================================
         const statsData = [
-            { name: "Kadar Darah Tinggi", value: 10, max: 10, type: "maxed", icon: "fa-fire", color: "bg-coral", badge: "MAX 10/10", tooltip: "Hati-hati jangan dipancing - NTAR DI BLOCK DI WA SOALNYA." },
+            { name: "Kadar Darah Tinggi", value: 10, max: 10, type: "maxed", icon: "fa-fire", color: "bg-coral", badge: "MAX", tooltip: "Hati-hati jangan dipancing - NTAR DI BLOCK DI WA SOALNYA." },
             { name: "Kegarcapan", value: 9, max: 10, type: "normal", icon: "fa-bolt", color: "bg-uny-royal", tooltip: "Respon lebih cepat dari notifikasi WhatsApp." },
             { name: "Gedebag Gedebug", value: 8.5, max: 10, type: "normal", icon: "fa-drum", color: "bg-uny-gold", tooltip: "Tetap bertahan pada proyek gedebag gedebug walau tepar pas diakhir." },
             { name: "Jadi Koor Acara, PM, dan Program MoonArt", value: 9.2, max: 10, type: "normal", icon: "fa-bullhorn", color: "bg-violet", tooltip: "Aura komando sudah mendarah daging." },
-            { name: "Anti Badai, Hujan & Gempa", value: 50, max: 10, type: "overlimit", icon: "fa-cloud-bolt", badge: "OVERLIMIT!", tooltip: "Cuaca ekstrem? Tetap gas pol. Anak sekecil hira diajak melawan badai (-_-')" },
-            { name: "Kesabaran", value: -80, max: 10, type: "minus", icon: "fa-triangle-exclamation", badge: "ERROR: MINUS!", tooltip: "ERROR 404: Kesabaran tidak ditemukan." },
+            { name: "Anti Badai, Hujan & Gempa", value: 50, max: 10, type: "overlimit", ovClass: "ov-tier-3", ovText: "JEBOL x5!", icon: "fa-cloud-bolt", badge: "OVERLIMIT", tooltip: "Cuaca ekstrem? Tetap gas pol. Anak sekecil hira diajak melawan badai (-_-')" },
+            { name: "Kesabaran", value: -80, max: 10, type: "minus", pct: 50, icon: "fa-triangle-exclamation", badge: "ERROR: MINUS!", tooltip: "ERROR 404: Kesabaran tidak ditemukan." },
             { name: "Kebaikan", value: 7, max: 10, type: "normal", icon: "fa-heart", color: "bg-teal", tooltip: "Tetap baik di balik omelan, pala batu, dan jumawa itu." },
-            { name: "Potensi Pembalap", value: 20, max: 10, type: "overlimit", icon: "fa-motorcycle", badge: "OVERLIMIT!", tooltip: "Jalanan rasa sirkuit." },
-            { name: "Sat Set Kerja", value: 8.3, max: 10, type: "normal", icon: "fa-rocket", color: "bg-uny-blue", tooltip: "Urusan beres rapi sebelum deadline." },
-            { name: "Ketepatan Waktu Datang", value: 6.5, max: 10, type: "normal", icon: "fa-clock", color: "bg-amber-500", tooltip: "Tepat waktu tergantung kondisi jalan dan niat dari penghuni benua sebelah" },
-            { name: "Daya Tahan Revisi", value: 9.5, max: 10, type: "normal", icon: "fa-file-pen", color: "bg-teal", badge: "SKRIPSI UNY", tooltip: "Revisi masih tetap lanjut ditemani Kopi UD Djaya dan Kopi Cafe Klaten." },
-            { name: "Kecepatan Dibalas Dospem", value: 4.0, max: 10, type: "normal", icon: "fa-comment-dots", color: "bg-coral", badge: "SKRIPSI UNY", tooltip: "Status: centang dua abu-abu sejak kemarin sore." }
+            { name: "Belas kasih", value: -58, max: 10, type: "minus", pct: 50, icon: "fa-heart-crack", badge: "MINUS!", tooltip: "Masa iye dimaafinnya cmn sehari, untung setelah di nego bisa naik jadi 3 hari." },
+            { name: "Detailnya kebangetan", value: 25, max: 10, type: "overlimit", ovClass: "ov-tier-2", ovText: "ZOOM 25x!", icon: "fa-magnifying-glass-plus", badge: "OVERLIMIT", tooltip: "Terlalu detail mbak, yuyur." },
+            { name: "Jumawa", value: 87, max: 10, type: "overlimit", ovClass: "ov-tier-4", ovText: "AURA MAX!", icon: "fa-crown", badge: "Sombongnya Udah Gabisa Ketolong!", tooltip: "Sekali bener pasti diungkit terooooosssss." },
+            { name: "Pala batu", value: 1000000, max: 10, type: "overlimit", ovClass: "ov-tier-5", ovText: "MELTED!!", icon: "fa-gem", badge: "SYSTEM MELTED!", tooltip: "Diamond bebatuan terkeras di Bumi? mungkin yg bilang gitu belum ketemu mahluk ini aja~." },
+            { name: "Potensi Pembalap", value: 20, max: 10, type: "overlimit", ovClass: "ov-tier-1", ovText: "GAS POL!", icon: "fa-motorcycle", badge: "OVERLIMIT", tooltip: "Jalanan rasa sirkuit." },
+            { name: "Pusat Agenda Lareplay", value: 9.8, max: 10, type: "normal", icon: "fa-calendar-check", color: "bg-uny-blue", badge: "TOP TIER", tooltip: "Kebanyakan agenda maen anak2 Lareplay di gagas oleh orang ini (bandung contohnya)." },
+            { name: "Sat Set Kerja", value: 8.3, max: 10, type: "normal", icon: "fa-rocket", color: "bg-teal", tooltip: "Urusan beres rapi sebelum deadline." },
+            { name: "Ketepatan Waktu Datang", value: 6.5, max: 10, type: "normal", icon: "fa-clock", color: "bg-amber-500", tooltip: "Tepat waktu tergantung kondisi jalan dan niat dari penghuni benua sebelah." },
+            { name: "Daya Tahan Revisi", value: 9.5, max: 10, type: "normal", icon: "fa-file-pen", color: "bg-uny-royal", badge: "SKRIPSI UNY", tooltip: "Revisi masih tetap lanjut ditemani Kopi UD Djaya dan Kopi Cafe Klaten." },
+            { name: "Kecepatan Balas Dospem", value: 4.0, max: 10, type: "normal", icon: "fa-comment-dots", color: "bg-coral", badge: "SKRIPSI UNY", tooltip: "Status: centang dua abu-abu sejak kemarin sore." }
         ];
 
         function renderStats() {
@@ -617,27 +1201,29 @@
             statsData.forEach(stat => {
                 const wrapper = document.createElement('div');
                 const borderStyle = stat.type === 'overlimit'
-                    ? 'border-uny-gold bg-uny-gold-soft/80'
+                    ? 'border-uny-gold bg-uny-gold-soft/85 overflow-visible'
                     : stat.type === 'minus'
                     ? 'border-coral bg-coral-soft/80'
-                    : stat.badge === 'SKRIPSI UNY'
+                    : stat.badge === 'SKRIPSI UNY' || stat.badge === 'TOP TIER'
                     ? 'border-uny-royal/40 bg-uny-sky/60'
                     : 'border-line bg-canvas';
 
-                wrapper.className = `border rounded-xl p-3.5 sm:p-4 transition ${borderStyle}`;
+                wrapper.className = `border rounded-xl p-3.5 sm:p-4 transition relative ${borderStyle}`;
 
                 let barHTML = '';
                 if (stat.type === 'overlimit') {
                     barHTML = `
-                        <div class="relative w-full h-3.5 bg-white rounded-full overflow-hidden border border-uny-gold">
-                            <div class="bar-overlimit h-full w-full rounded-full"></div>
+                        <div class="relative w-full h-4 bg-white rounded-full border-2 border-uny-gold overflow-visible flex items-center">
+                            <div class="${stat.ovClass} h-full flex items-center justify-end pr-2">
+                                <span class="font-mono text-[9px] font-extrabold text-white drop-shadow">${stat.ovText}</span>
+                            </div>
                         </div>
                     `;
                 } else if (stat.type === 'minus') {
                     barHTML = `
                         <div class="relative w-full h-3.5 bg-white rounded-full overflow-hidden flex items-center border border-coral/60">
-                            <div class="h-full bg-coral rounded-full animate-glitch flex items-center px-2" style="width: 46%;">
-                                <span class="font-mono text-[9px] font-bold text-white truncate">&lt;&lt;&lt; -80</span>
+                            <div class="h-full bg-coral rounded-full animate-glitch flex items-center px-2" style="width: ${stat.pct}%;">
+                                <span class="font-mono text-[9px] font-bold text-white truncate">${stat.value}</span>
                             </div>
                         </div>
                     `;
@@ -654,14 +1240,14 @@
                 let badgeHTML = '';
                 if (stat.badge) {
                     const badgeClass = stat.type === 'overlimit'
-                        ? 'bg-uny-gold text-charcoal'
+                        ? 'bg-uny-gold text-charcoal animate-bounce'
                         : stat.type === 'minus'
                         ? 'bg-coral text-white animate-glitch'
-                        : stat.badge === 'SKRIPSI UNY'
-                        ? 'bg-uny-blue text-white'
-                        : 'bg-charcoal text-white';
+                        : 'bg-uny-blue text-white';
                     badgeHTML = `<span class="font-mono ${badgeClass} text-[10px] font-bold px-2 py-0.5 rounded">${stat.badge}</span>`;
                 }
+
+                const formattedValue = Number.isInteger(stat.value) ? stat.value.toLocaleString('id-ID') : stat.value.toFixed(1);
 
                 wrapper.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -670,8 +1256,8 @@
                             <span class="break-words">${stat.name}</span>
                             ${badgeHTML}
                         </div>
-                        <div class="font-mono text-xs sm:text-sm font-bold shrink-0 ${stat.type === 'overlimit' ? 'text-uny-blue' : stat.type === 'minus' ? 'text-coral' : 'text-charcoal'}">
-                            ${stat.value} <span class="text-muted font-medium">/ ${stat.max}</span>
+                        <div class="font-mono text-xs sm:text-sm font-extrabold shrink-0 ${stat.type === 'overlimit' || stat.type === 'minus' ? 'text-coral' : 'text-charcoal'}">
+                            ${formattedValue} <span class="text-muted font-medium">/ ${stat.max}</span>
                         </div>
                     </div>
                     ${barHTML}
@@ -685,32 +1271,6 @@
                     el.style.width = el.getAttribute('data-target');
                 });
             }, 150);
-        }
-
-        const funnyAvatars = [
-            "https://placehold.co/300x300/0d47a1/ffffff?text=CALON+SARJANA+UNY",
-            "https://placehold.co/300x300/e85d75/ffffff?text=DARAH+TINGGI+10",
-            "https://placehold.co/300x300/f5b700/14213d?text=UD+DJAYA+VIP",
-            "https://placehold.co/300x300/0f9d8f/ffffff?text=RIDER+SUPRA"
-        ];
-        let avatarIdx = 0;
-
-        function cycleFunnyAvatar() {
-            avatarIdx = (avatarIdx + 1) % funnyAvatars.length;
-            document.getElementById('avatar-img').src = funnyAvatars[avatarIdx];
-            playBeep("E5", "16n");
-        }
-
-        function handleAvatarUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                document.getElementById('avatar-img').src = e.target.result;
-                playBeep("G5", "8n");
-                showToast('Foto profil berhasil diganti!');
-            };
-            reader.readAsDataURL(file);
         }
 
         function saveCharName() {
@@ -736,7 +1296,7 @@
         const radarResults = [
             { emoji: "😌", text: "Normal & aman. Efek pulang kampung masih bekerja dengan baik." },
             { emoji: "🚨", text: "Siaga 1! Revisi dari dospem masuk, darah tinggi langsung 10/10." },
-            { emoji: "📢", text: "Waspada, koor acara molor! Sebaiknya mundur perlahan." },
+            { emoji: "📢", text: "Waspada, pidato presiden terbaru sudah ada.. Harap libur sosmed dulu!." },
             { emoji: "💾", text: "PANIK! File skripsi belum ke-save dan tab Chrome ada 47 biji." },
             { emoji: "🌪️", text: "Buff Anti Badai, Hujan, dan Gempa aktif. Revisi bukan halangan." },
             { emoji: "⚠️", text: "SYSTEM ERROR: Kesabaran -80. Segera suplai kopi sebelum meledak." }
@@ -790,9 +1350,7 @@
         let dodgeCount = 0;
 
         function dodgeButton(event) {
-            if (event && event.type === 'touchstart') {
-                event.preventDefault();
-            }
+            if (event && event.type === 'touchstart') event.preventDefault();
             const btn = document.getElementById('mie-ayam-btn');
             const arena = document.getElementById('gift-arena');
             const statusEl = document.getElementById('runaway-status');
@@ -809,11 +1367,8 @@
             const maxX = Math.max(padding, arenaRect.width - btnRect.width - padding);
             const maxY = Math.max(padding, arenaRect.height - btnRect.height - padding);
 
-            const randomX = padding + Math.random() * Math.max(0, maxX - padding);
-            const randomY = padding + Math.random() * Math.max(0, maxY - padding);
-
-            btn.style.left = `${randomX}px`;
-            btn.style.top = `${randomY}px`;
+            btn.style.left = `${padding + Math.random() * Math.max(0, maxX - padding)}px`;
+            btn.style.top = `${padding + Math.random() * Math.max(0, maxY - padding)}px`;
 
             statusEl.textContent = runawayTexts[dodgeCount % runawayTexts.length];
             dodgeCount++;
@@ -858,18 +1413,13 @@
 
         function triggerShake() {
             document.body.classList.add('screen-shake');
-            setTimeout(() => document.body.classList.remove('screen-shake'), 400);
+            setTimeout(() => document.body.classList.remove('screen-shake'), 420);
         }
 
         function spawnConfetti(count = 32) {
             const colors = ['#0D47A1', '#1976D2', '#F5B700', '#0F9D8F', '#E85D75', '#6C5CE7'];
             if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: count,
-                    spread: 80,
-                    origin: { y: 0.65 },
-                    colors: colors
-                });
+                confetti({ particleCount: count, spread: 80, origin: { y: 0.65 }, colors });
                 return;
             }
             for (let i = 0; i < count; i++) {
@@ -879,28 +1429,20 @@
                 piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                 piece.style.transform = `rotate(${Math.random() * 360}deg)`;
                 document.body.appendChild(piece);
-
-                const duration = 1200 + Math.random() * 1300;
                 const fall = piece.animate([
                     { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
                     { transform: `translateY(100vh) rotate(${Math.random() * 680}deg)`, opacity: 0 }
-                ], {
-                    duration: duration,
-                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-                });
+                ], { duration: 1200 + Math.random() * 1300, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' });
                 fall.onfinish = () => piece.remove();
             }
         }
 
         // ==========================================
-        // BGM: SERTA MULIA - SAL PRIADI (mulai 0:08)
+        // 5. BGM: SERTA MULIA - SAL PRIADI (0:08)
         // ==========================================
         const SERTA_MULIA_ID = 'raIHudGtd_Q';
         const SERTA_MULIA_START = 8;
-        let bgmPlayer = null;
-        let bgmReady = false;
-        let bgmUnlocked = false;
-        let bgmPlaying = false;
+        let bgmPlayer = null, bgmReady = false, bgmUnlocked = false, bgmPlaying = false;
 
         const ytApiTag = document.createElement('script');
         ytApiTag.src = 'https://www.youtube.com/iframe_api';
@@ -909,15 +1451,7 @@
         function onYouTubeIframeAPIReady() {
             bgmPlayer = new YT.Player('yt-serta-mulia', {
                 videoId: SERTA_MULIA_ID,
-                playerVars: {
-                    autoplay: 1,
-                    mute: 1,
-                    start: SERTA_MULIA_START,
-                    loop: 1,
-                    playlist: SERTA_MULIA_ID,
-                    controls: 0,
-                    playsinline: 1
-                },
+                playerVars: { autoplay: 1, mute: 1, start: SERTA_MULIA_START, loop: 1, playlist: SERTA_MULIA_ID, controls: 0, playsinline: 1 },
                 events: {
                     onReady: (event) => {
                         bgmReady = true;
@@ -932,9 +1466,7 @@
                             event.target.playVideo();
                         }
                     },
-                    onError: () => {
-                        showToast('⚠️ Video YouTube tidak bisa diputar di embed.');
-                    }
+                    onError: () => showToast('⚠️ Video YouTube tidak bisa diputar di embed.')
                 }
             });
         }
@@ -954,9 +1486,7 @@
             bgmUnlocked = true;
             bgmPlayer.unMute();
             bgmPlayer.setVolume(45);
-            if (bgmPlayer.getCurrentTime() < SERTA_MULIA_START) {
-                bgmPlayer.seekTo(SERTA_MULIA_START, true);
-            }
+            if (bgmPlayer.getCurrentTime() < SERTA_MULIA_START) bgmPlayer.seekTo(SERTA_MULIA_START, true);
             bgmPlayer.playVideo();
             updateBgmUi(true);
         }
@@ -985,11 +1515,13 @@
             window.addEventListener(evt, unlockSertaMuliaOnce, { once: true, passive: true });
         });
 
+        // INIT
         window.onload = function() {
             const savedName = localStorage.getItem('bday_char_name');
-            if (savedName) {
-                document.getElementById('char-name').innerText = savedName;
-            }
+            if (savedName) document.getElementById('char-name').innerText = savedName;
+            renderUnoCard();
+            syncMapRunner();
+            renderMapQuiz();
             renderStats();
         };
     </script>
